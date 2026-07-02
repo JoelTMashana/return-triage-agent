@@ -6,9 +6,22 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "triage": "node scripts/triage-once.cjs",
+    "triage:chat": "node scripts/triage-chat.cjs",
+    "test:extract:throwaway": "node --test test/extractFacts.throwaway.test.cjs",
+    "test:extract:llm": "node --test test/extractFacts.llm.throwaway.test.cjs",
+    "test:merge:throwaway": "node --test test/mergeFacts.throwaway.test.cjs",
+    "test:response:throwaway": "node --test test/generateResponse.throwaway.test.cjs",
+    "test:orchestrator:throwaway": "node --test test/orchestrator.throwaway.test.cjs",
+    "test:api:throwaway": "node --test test/triageApi.throwaway.test.cjs",
+    "test:policy:throwaway": "node --test test/policyEngine.throwaway.test.cjs",
+    "test:tools:throwaway": "node --test test/returnTools.throwaway.test.cjs",
+    "test:throwaway": "node --test test/extractFacts.throwaway.test.cjs test/policyEngine.throwaway.test.cjs test/returnTools.throwaway.test.cjs test/mergeFacts.throwaway.test.cjs test/generateResponse.throwaway.test.cjs test/orchestrator.throwaway.test.cjs test/triageApi.throwaway.test.cjs",
     "lint": "eslint"
   },
   "dependencies": {
+    "@langchain/core": "^1.2.1",
+    "@langchain/openai": "^1.5.3",
     "next": "16.2.9",
     "react": "19.2.4",
     "react-dom": "19.2.4"

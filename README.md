@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Return Triage Agent
 
-## Getting Started
+Next.js app and CLI for a Currys-style return triage agent.
 
-First, run the development server:
+## Fresh clone setup
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+On Windows PowerShell, if `npm` is blocked by script execution policy, use:
+
+```powershell
+npm.cmd install
+Copy-Item .env.example .env.local
+npm.cmd run dev
+```
+
+Then add a real `OPENAI_API_KEY` to `.env.local` and open http://localhost:3000.
+
+## Required local environment
+
+- Node.js 20 or newer.
+- `OPENAI_API_KEY` in `.env.local` for the web API and live LLM flows.
+- `OPENAI_MODEL` is optional. The app defaults to `gpt-4o-mini`.
+
+`.env.local` is intentionally ignored by Git so secrets are not committed.
+
+## Useful commands
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run lint
+npm run test:throwaway
+npm run triage -- "I bought a laptop online yesterday and it is faulty"
+npm run triage -- --offline "I bought a laptop online yesterday and it is faulty"
+npm run triage:chat
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`POST /api/triage`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```json
+{
+  "input": "I bought a laptop online yesterday and it is faulty"
+}
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The endpoint requires `OPENAI_API_KEY`.
